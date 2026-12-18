@@ -1,115 +1,191 @@
 <!DOCTYPE html>
-<html lang="th">
+<html lang="th" class="scroll-smooth">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Portfolio - Pawaris Chanchoo · Paid Ads Performance</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;600;700;800&family=Sarabun:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;600;700;800&family=Sarabun:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
-  --ink:#0f1b3d;--muted:#5a6480;--line:#d9dfec;--bg:#f5f5f7;--card:#fff;
-  --navy:#1a3a8f;--lead:#ece9fe;--lead-b:#6b5fd6;--sub:#e3f5ee;--sub-b:#1d9e75;--gray:#f1f2f5;
-  --surface-border: rgba(0, 0, 0, 0.06); --text: #1d1d1f; --text-muted: #86868b; --accent: #0066cc;
+  --bg-base:#f0f9ff;
+  --glass-bg:rgba(255,255,255,0.62);
+  --glass-bg-strong:rgba(255,255,255,0.82);
+  --glass-border:rgba(255,255,255,0.88);
+  --glass-shadow:0 12px 40px rgba(14,165,233,0.08), inset 0 1px 0 rgba(255,255,255,0.95);
+  --ink:#1d1d1f;--muted:#515154;--soft:#6e6e73;--line:rgba(14,165,233,0.14);
+  --accent:#0071e3;--accent-hover:#0077ed;
+  --sub-b:#1d9e75;
+  --apple-ease:cubic-bezier(0.16,1,0.3,1);
 }
-*{box-sizing:border-box}
-body{margin:0;font-family:"IBM Plex Sans Thai",system-ui,sans-serif;color:var(--ink);background:var(--bg);line-height:1.65;padding:0 1.5rem 5rem}
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  font-family:"IBM Plex Sans Thai",-apple-system,BlinkMacSystemFont,sans-serif;
+  color:var(--ink);background:var(--bg-base);line-height:1.65;
+  padding:0 1.5rem 5rem;overflow-x:hidden;-webkit-font-smoothing:antialiased;
+}
 
-.nav-container{max-width:1040px;margin:0 auto}
+/* Animated Soft Ice Blue Mesh Background */
+.ambient-bg{
+  position:fixed;inset:0;z-index:-1;overflow:hidden;
+  background:linear-gradient(135deg,#f8fafc 0%,#f0f9ff 38%,#e0f2fe 72%,#dbeafe 100%);
+}
+.orb{
+  position:absolute;border-radius:50%;filter:blur(95px);opacity:0.68;
+  animation:floatOrb 24s var(--apple-ease) infinite alternate;pointer-events:none;
+}
+.orb-1{width:52vw;height:52vw;top:-16vw;left:-12vw;background:radial-gradient(circle,#bae6fd 0%,rgba(186,230,253,0) 70%)}
+.orb-2{width:48vw;height:48vw;bottom:-16vw;right:-10vw;background:radial-gradient(circle,#93c5fd 0%,rgba(147,197,253,0) 70%);animation-delay:-8s}
+.orb-3{width:36vw;height:36vw;top:38%;left:32%;background:radial-gradient(circle,#e0f2fe 0%,rgba(255,255,255,0) 70%);animation-delay:-14s}
+@keyframes floatOrb{0%{transform:translate(0,0) scale(1)}100%{transform:translate(4vw,3vw) scale(1.08)}}
+
+/* Slow Apple Scroll Reveal */
+.reveal{
+  opacity:0;transform:translateY(30px) scale(0.985);
+  transition:opacity 1.05s var(--apple-ease),transform 1.05s var(--apple-ease);
+  will-change:opacity,transform;
+}
+.reveal.visible{opacity:1;transform:translateY(0) scale(1)}
+
+/* Floating Glass Navigation Bar */
+.nav-container{max-width:1040px;margin:0 auto;position:sticky;top:16px;z-index:100;padding-top:16px;margin-bottom:2.5rem}
 nav{
   display:flex;justify-content:space-between;align-items:center;
-  padding:2.2rem 0;border-bottom:1px solid var(--surface-border);
-  margin-bottom:2.5rem;position:relative;font-family:'Sarabun',sans-serif;
+  padding:0.85rem 1.4rem;
+  background:var(--glass-bg);
+  backdrop-filter:blur(24px) saturate(180%);-webkit-backdrop-filter:blur(24px) saturate(180%);
+  border:1px solid var(--glass-border);border-radius:999px;box-shadow:var(--glass-shadow);
+  position:relative;font-family:'Sarabun',sans-serif;
+  transition:all 0.8s var(--apple-ease);
 }
-.logo{font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;font-size:1.3rem;color:var(--text);text-decoration:none;letter-spacing:-0.5px;flex-shrink:0}
-.nav-links{display:flex;gap:0.9rem;align-items:center;flex-wrap:nowrap}
-.nav-links a{color:var(--text-muted);text-decoration:none;font-size:0.85rem;font-weight:600;transition:color 0.2s;white-space:nowrap}
-.nav-links a.active,.nav-links a:hover{color:var(--text)}
+.logo{font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;font-size:1.2rem;color:var(--ink);text-decoration:none;letter-spacing:-0.5px;flex-shrink:0}
+.nav-links{display:flex;gap:0.95rem;align-items:center;flex-wrap:nowrap}
+.nav-links a{color:var(--muted);text-decoration:none;font-size:0.84rem;font-weight:600;transition:color 0.55s var(--apple-ease);white-space:nowrap}
+.nav-links a.active,.nav-links a:hover{color:var(--accent)}
 .menu-toggle{display:none;background:none;border:none;cursor:pointer;padding:0.5rem;flex-direction:column;gap:6px}
-.menu-toggle span{display:block;width:22px;height:2px;background-color:var(--text);transition:all 0.3s ease;border-radius:2px}
+.menu-toggle span{display:block;width:22px;height:2px;background-color:var(--ink);transition:transform 0.65s var(--apple-ease),opacity 0.65s var(--apple-ease);border-radius:2px}
 
-header{background:var(--navy);color:#fff;padding:40px 24px 32px;text-align:center;border-radius:20px;max-width:1040px;margin:0 auto}
-header h1{margin:0 0 6px;font-size:28px;font-weight:600}
-header p{margin:0;opacity:.85}
-main{max-width:1040px;margin:0 auto;padding:28px 0 40px}
+/* Glass Hero Header */
+header{
+  background:linear-gradient(135deg,rgba(255,255,255,0.72) 0%,rgba(224,242,254,0.68) 100%);
+  backdrop-filter:blur(24px) saturate(180%);-webkit-backdrop-filter:blur(24px) saturate(180%);
+  border:1px solid var(--glass-border);box-shadow:var(--glass-shadow);
+  color:var(--ink);padding:44px 28px 36px;text-align:center;
+  border-radius:28px;max-width:1040px;margin:0 auto 24px;
+}
+header h1{margin:0 0 8px;font-size:clamp(1.7rem,4vw,2.3rem);font-weight:700;letter-spacing:-0.5px;color:var(--ink)}
+header p{margin:0;color:var(--muted);font-size:1rem}
+
+main{max-width:1040px;margin:0 auto;padding:12px 0 32px}
 section{margin-bottom:36px}
-h2{font-size:21px;font-weight:600;margin:0 0 14px}
-.grid{display:grid;gap:12px}
+.grid{display:grid;gap:14px}
 .g4{grid-template-columns:repeat(4,1fr)}
 .g3{grid-template-columns:repeat(3,1fr)}
-.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
 .small{font-size:14px;color:var(--muted)}
 
-/* --- Ads Performance Styles --- */
-.kpi-card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;display:flex;flex-direction:column;justify-content:space-between}
+/* --- Ads Performance Glass Styles --- */
+.kpi-card{
+  background:var(--glass-bg);
+  backdrop-filter:blur(24px) saturate(180%);-webkit-backdrop-filter:blur(24px) saturate(180%);
+  border:1px solid var(--glass-border);border-radius:22px;padding:20px;
+  box-shadow:var(--glass-shadow);display:flex;flex-direction:column;justify-content:space-between;
+  transition:transform 0.8s var(--apple-ease),background 0.6s var(--apple-ease);
+}
+.kpi-card:hover{transform:translateY(-4px);background:var(--glass-bg-strong)}
 .kpi-label{font-size:13px;color:var(--muted);font-weight:500;margin-bottom:6px}
 .kpi-val{font-family:'Plus Jakarta Sans',"IBM Plex Sans Thai",sans-serif;font-size:26px;font-weight:800;color:var(--ink);line-height:1.2}
 .kpi-val.green{color:#0f7b5b}
-.kpi-val.navy{color:var(--navy)}
-.badge-up{display:inline-block;background:#e3f5ee;color:#08503f;border:1px solid #b5e4d2;font-size:12px;font-weight:600;padding:1px 8px;border-radius:99px;vertical-align:middle;margin-left:4px}
-.kpi-sub{font-size:12.5px;color:var(--muted);margin-top:6px}
-.bar-box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
-.bar-title{font-weight:600;font-size:15px;margin-bottom:12px;color:var(--ink)}
-.bar-row{display:flex;justify-content:space-between;font-size:13px;margin-bottom:4px}
-.bar-track{width:100%;height:8px;background:#eef1f8;border-radius:99px;overflow:hidden;margin-bottom:12px}
+.kpi-val.navy{color:var(--accent)}
+.badge-up{display:inline-block;background:rgba(227,245,238,0.85);color:#08503f;border:1px solid rgba(29,158,117,0.25);font-size:12px;font-weight:600;padding:1px 8px;border-radius:99px;vertical-align:middle;margin-left:4px}
+.kpi-sub{font-size:12.5px;color:var(--soft);margin-top:8px}
+
+.bar-box{
+  background:var(--glass-bg);
+  backdrop-filter:blur(24px) saturate(180%);-webkit-backdrop-filter:blur(24px) saturate(180%);
+  border:1px solid var(--glass-border);border-radius:22px;padding:20px;
+  box-shadow:var(--glass-shadow);
+  transition:transform 0.8s var(--apple-ease),background 0.6s var(--apple-ease);
+}
+.bar-box:hover{transform:translateY(-4px);background:var(--glass-bg-strong)}
+.bar-title{font-weight:700;font-size:15px;margin-bottom:14px;color:var(--ink)}
+.bar-row{display:flex;justify-content:space-between;font-size:13px;margin-bottom:5px}
+.bar-track{width:100%;height:8px;background:rgba(255,255,255,0.65);border-radius:99px;overflow:hidden;margin-bottom:12px}
 .bar-track:last-child{margin-bottom:0}
 .bar-fill-bad{height:100%;background:#e05260;border-radius:99px}
 .bar-fill-good{height:100%;background:var(--sub-b);border-radius:99px}
-.bar-fill-navy{height:100%;background:var(--navy);border-radius:99px}
-.table-wrap{overflow-x:auto;border-radius:12px;border:1px solid var(--line);background:var(--card)}
+.bar-fill-navy{height:100%;background:var(--accent);border-radius:99px}
+
+.table-wrap{
+  overflow-x:auto;border-radius:22px;border:1px solid var(--glass-border);
+  background:var(--glass-bg);backdrop-filter:blur(24px) saturate(180%);
+  -webkit-backdrop-filter:blur(24px) saturate(180%);box-shadow:var(--glass-shadow);
+}
 table{width:100%;border-collapse:collapse;font-size:14px}
-th,td{border-bottom:1px solid var(--line);padding:10px 12px;text-align:left}
-th{background:#eef1f8;font-weight:600}
+th,td{border-bottom:1px solid var(--line);padding:11px 13px;text-align:left}
+th{background:rgba(224,242,254,0.7);font-weight:700;color:var(--ink)}
 .num{text-align:right;font-variant-numeric:tabular-nums}
-tr.peak-row{background:#f2fbf7}
+tr.peak-row{background:rgba(227,245,238,0.55)}
 tr.peak-row td{font-weight:600;color:#08503f}
-tr.total-row td{background:#eef1f8;font-weight:700;border-top:2px solid #c5cee3;border-bottom:none}
-.insight-note{background:#f6f8fc;border:1px solid var(--line);border-radius:12px;padding:14px 16px;font-size:13.5px;color:var(--muted);margin-top:14px}
+tr.total-row td{background:rgba(224,242,254,0.55);font-weight:700;border-top:2px solid rgba(14,165,233,0.22);border-bottom:none}
+
+.insight-note{
+  background:var(--glass-bg);backdrop-filter:blur(20px);
+  border:1px solid var(--glass-border);border-left:4px solid var(--accent);
+  border-radius:18px;padding:16px 20px;font-size:13.5px;color:var(--muted);
+  margin-top:16px;box-shadow:var(--glass-shadow);
+}
 .insight-note strong{color:var(--ink)}
-footer{text-align:center;color:var(--muted);font-size:13px;padding:20px}
+footer{text-align:center;color:var(--soft);font-size:13px;padding:24px}
 
 /* Bottom Page Navigation */
-.page-nav {
-  margin-top: 4.5rem; padding-top: 2.5rem; border-top: 1px solid var(--surface-border);
-  display: flex; justify-content: space-between; align-items: center; gap: 1.25rem; flex-wrap: wrap;
+.page-nav{
+  margin-top:4rem;padding-top:2.5rem;border-top:1px solid var(--line);
+  display:flex;justify-content:space-between;align-items:center;gap:1.25rem;flex-wrap:wrap;
 }
-.nav-card {
-  display: flex; flex-direction: column; text-decoration: none; padding: 1.2rem 1.8rem;
-  border-radius: 16px; border: 1px solid var(--surface-border); background: var(--card);
-  box-shadow: 0 4px 16px rgba(0,0,0,0.02); transition: all 0.2s ease; min-width: 220px;
+.nav-card{
+  display:flex;flex-direction:column;text-decoration:none;padding:1.25rem 2rem;
+  border-radius:22px;border:1px solid var(--glass-border);background:var(--glass-bg);
+  backdrop-filter:blur(24px);box-shadow:var(--glass-shadow);
+  transition:transform 0.8s var(--apple-ease),box-shadow 0.8s var(--apple-ease),background 0.6s var(--apple-ease);
+  min-width:240px;
 }
-.nav-card:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,0,0,0.06); }
-.nav-card.prev { text-align: left; }
-.nav-card.next {
-  margin-left: auto; text-align: right; background: var(--text); color: var(--bg) !important; border-color: var(--text);
+.nav-card:hover{transform:translateY(-4px);box-shadow:0 18px 36px rgba(14,165,233,0.15)}
+.nav-card.prev{text-align:left}
+.nav-card.next{
+  margin-left:auto;text-align:right;background:rgba(29,29,31,0.88);
+  border-color:rgba(255,255,255,0.18);
 }
-.nav-card.next .nav-sub { color: rgba(255, 255, 255, 0.7); }
-.nav-card.next .nav-title { color: #ffffff !important; }
-.nav-sub { font-size: 0.8rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; color: var(--muted); margin-bottom: 0.25rem; }
-.nav-title { font-size: 1.05rem; font-weight: 700; color: var(--ink); }
+.nav-card.next:hover{background:#1d1d1f}
+.nav-card.next .nav-sub{color:rgba(255,255,255,0.68)}
+.nav-card.next .nav-title{color:#ffffff}
+.nav-sub{font-size:0.78rem;font-weight:600;text-transform:uppercase;letter-spacing:0.5px;color:var(--soft);margin-bottom:0.25rem}
+.nav-title{font-size:1.05rem;font-weight:700;color:var(--ink)}
 
-@media(max-width:860px){
+@media(max-width:900px){
   body{padding:0 1.25rem 3.5rem}
-  nav{padding:1.5rem 0;margin-bottom:1.5rem}
+  .nav-container{margin-bottom:1.5rem}
+  nav{border-radius:22px;padding:0.85rem 1.2rem}
   .menu-toggle{display:flex}
   .nav-links{
-    display:none;position:absolute;top:100%;left:0;width:100%;
-    background:rgba(255,255,255,0.98);backdrop-filter:blur(20px);
-    border:1px solid var(--surface-border);border-radius:18px;
-    flex-direction:column;padding:1.25rem;gap:0.75rem;
-    box-shadow:0 16px 32px rgba(0,0,0,0.08);z-index:100;
+    display:flex;position:absolute;top:calc(100% + 10px);left:0;width:100%;
+    background:rgba(255,255,255,0.88);backdrop-filter:blur(28px) saturate(180%);
+    -webkit-backdrop-filter:blur(28px) saturate(180%);
+    border:1px solid var(--glass-border);border-radius:22px;
+    flex-direction:column;padding:1rem;gap:0.35rem;
+    box-shadow:0 20px 44px rgba(14,165,233,0.15);z-index:100;
+    opacity:0;pointer-events:none;transform:translateY(-12px) scale(0.98);
+    transition:opacity 0.7s var(--apple-ease),transform 0.7s var(--apple-ease);
   }
-  .nav-links.open{display:flex}
-  .nav-links a{width:100%;padding:0.6rem 0.75rem;font-size:1rem;border-radius:8px;border-bottom:1px solid rgba(0,0,0,0.03);white-space:normal;}
-  .nav-links a.active{background:rgba(0,102,204,0.08);color:var(--accent)}
+  .nav-links.open{opacity:1;pointer-events:auto;transform:translateY(0) scale(1)}
+  .nav-links a{width:100%;padding:0.65rem 0.9rem;font-size:0.98rem;border-radius:12px;white-space:normal}
+  .nav-links a.active{background:rgba(0,113,227,0.08);color:var(--accent)}
   .menu-toggle.active span:nth-child(1){transform:translateY(4px) rotate(45deg)}
   .menu-toggle.active span:nth-child(2){transform:translateY(-4px) rotate(-45deg)}
   .g4,.g3{grid-template-columns:1fr 1fr}
-
-  .page-nav { flex-direction: column; gap: 0.85rem; margin-top: 3.5rem; padding-top: 1.75rem; }
-  .nav-card { width: 100%; text-align: center !important; padding: 1.1rem 1.25rem; }
-  .nav-card.next { margin-left: 0; }
+  .page-nav{flex-direction:column;gap:0.85rem;margin-top:3.5rem;padding-top:1.75rem}
+  .nav-card{width:100%;text-align:center !important;padding:1.15rem 1.25rem}
+  .nav-card.next{margin-left:0}
 }
 @media(max-width:540px){
   .g4,.g3{grid-template-columns:1fr}
@@ -117,6 +193,12 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:20px}
 </style>
 </head>
 <body>
+
+<div class="ambient-bg">
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+</div>
 
 <div class="nav-container">
   <nav>
@@ -137,19 +219,19 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:20px}
   </nav>
 </div>
 
-<header>
+<header class="reveal">
   <h1>Portfolio - Pawaris Chanchoo</h1>
   <p>วิเคราะห์ผลงานแคมเปญ Meta Ads และการบริหาร Lead Funnel (Jan – Nov 2026)</p>
 </header>
 
 <main>
 <section>
-  <p class="small" style="margin:0 0 18px">
+  <p class="small reveal" style="margin:0 0 18px">
     บริหารงบโฆษณา Meta Ads รวมกว่า <b>1.68 ล้านบาท</b> สำหรับกลุ่มสินค้า Home Solution ที่มีรอบการตัดสินใจซื้อสูง ปรับโครงสร้างแคมเปญและทำงานร่วมกับทีมขายเพื่อลดคอขวดของ Funnel ตั้งแต่การคัดกรองลีดคุณภาพ (QI) จนถึงการปิดการขายจริง
   </p>
 
   <!-- 4 KPI Cards -->
-  <div class="grid g4" style="margin-bottom:18px">
+  <div class="grid g4 reveal" style="margin-bottom:18px">
     <div class="kpi-card">
       <div>
         <div class="kpi-label">งบโฆษณาที่บริหารรวม (Ad Spend)</div>
@@ -184,7 +266,7 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:20px}
   </div>
 
   <!-- Before vs After Comparison -->
-  <div class="grid g3" style="margin-bottom:18px">
+  <div class="grid g3 reveal" style="margin-bottom:18px">
     <div class="bar-box">
       <div class="bar-title">1. คุณภาพลีดทักแชท (QI / All Inbox)</div>
       <div class="bar-row"><span class="small">ก่อนปรับกลยุทธ์ (Apr)</span><b style="color:#c93b49">9.20%</b></div>
@@ -205,13 +287,13 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:20px}
       <div class="bar-title">3. อัตรา Admin ตอบเกินเวลา (SLA)</div>
       <div class="bar-row"><span class="small">ช่วงคอขวดทีมขาย (Apr)</span><b style="color:#c93b49">84.0%</b></div>
       <div class="bar-track"><div class="bar-fill-bad" style="width:84%"></div></div>
-      <div class="bar-row"><span class="small">หลังปรับระบบตอบกลับ (Q4)</span><b style="color:var(--navy)">38.0% (-46 pp)</b></div>
+      <div class="bar-row"><span class="small">หลังปรับระบบตอบกลับ (Q4)</span><b style="color:var(--accent)">38.0% (-46 pp)</b></div>
       <div class="bar-track"><div class="bar-fill-navy" style="width:38%"></div></div>
     </div>
   </div>
 
   <!-- Quarterly Table -->
-  <div class="table-wrap">
+  <div class="table-wrap reveal">
     <table>
       <thead>
         <tr>
@@ -286,13 +368,13 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:20px}
     </table>
   </div>
 
-  <div class="insight-note">
+  <div class="insight-note reveal">
     <strong>Omnichannel &amp; Full-Funnel Insight:</strong> ในช่วง Q4 (Oct–Nov) แคมเปญ Meta Ads ทำหน้าที่สร้าง Awareness และดึง Traffic เข้ามาสอบถามสเปกสินค้า ก่อนที่ลูกค้าจะตัดสินใจสั่งซื้อผ่าน Marketplace (Shopee) เพื่อใช้โค้ดส่วนลดแคมเปญ 11.11 ส่งผลให้ Blended CPA ลดลงต่ำสุดที่ <strong>฿3,956.27 / ออเดอร์</strong> และในเดือน พ.ย. (ถึงวันที่ 18) ปิดการขายได้แล้ว 23 เคสด้วยงบโฆษณาเพียง ฿17,171.09
   </div>
 </section>
 
 <!-- แถบนำทางท้ายหน้า -->
-<div class="page-nav">
+<div class="page-nav reveal">
   <a href="ai-team.html" class="nav-card prev">
     <span class="nav-sub">ย้อนกลับ • Previous</span>
     <span class="nav-title">⬅ ทีม AI & MarTech</span>
@@ -312,6 +394,16 @@ menuToggle.addEventListener('click', () => {
   menuToggle.classList.toggle('active');
   navLinks.classList.toggle('open');
 });
+
+// Apple Smooth Scroll Reveal
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach((entry) => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+    }
+  });
+}, { threshold: 0.1 });
+document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
 </script>
 </body>
 </html>
