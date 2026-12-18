@@ -20,14 +20,10 @@ nav {
   justify-content: flex-end;
   gap: 0.35rem;
   flex: 1 1 auto;
+  max-width: calc(100% - 130px);
   flex-wrap: nowrap;
   min-width: 0;
-  overflow-x: auto;
-  scrollbar-width: none;
-}
-
-.nav-links::-webkit-scrollbar {
-  display: none;
+  overflow: hidden;
 }
 
 .nav-links a {
@@ -38,7 +34,7 @@ nav {
   white-space: nowrap;
 }
 
-@media (max-width: 1120px) {
+@media (max-width: 1366px) {
   nav {
     overflow: visible;
     border-radius: 22px;
@@ -54,6 +50,7 @@ nav {
     top: calc(100% + 10px);
     left: 0;
     width: 100%;
+    max-width: none;
     flex: none;
     overflow: visible;
     flex-direction: column;
