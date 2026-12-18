@@ -27,7 +27,7 @@
       --apple-ease: cubic-bezier(0.16, 1, 0.3, 1);
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
       background-color: var(--bg-base);
@@ -79,7 +79,7 @@
       100% { transform: translate(4vw, 3vw) scale(1.08); }
     }
 
-    .container { max-width: 1020px; margin: 0 auto; }
+    .container { max-width: 1140px; margin: 0 auto; }
 
     /* Slow Apple Scroll Reveal */
     .reveal {
@@ -108,8 +108,8 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 1.5rem;
-      padding: 0.85rem 1.4rem;
+      gap: 0.75rem;
+      padding: 0.7rem 1.15rem;
       background: var(--glass-bg);
       backdrop-filter: blur(24px) saturate(180%);
       -webkit-backdrop-filter: blur(24px) saturate(180%);
@@ -117,6 +117,7 @@
       border-radius: 999px;
       box-shadow: var(--glass-shadow);
       position: relative;
+      overflow: hidden;
       transition: all 0.8s var(--apple-ease);
     }
 
@@ -129,14 +130,19 @@
       letter-spacing: -0.5px;
       flex-shrink: 0;
       margin-right: 0.5rem;
+      white-space: nowrap;
     }
 
     .nav-links {
       display: flex;
       gap: 0.35rem;
       align-items: center;
+      justify-content: flex-end;
+      flex: 1 1 auto;
+      max-width: calc(100% - 130px);
       flex-wrap: nowrap;
       min-width: 0;
+      overflow: hidden;
     }
 
     .nav-links a {
@@ -148,6 +154,7 @@
       border-radius: 999px;
       transition: color 0.55s var(--apple-ease), background 0.55s var(--apple-ease), transform 0.55s var(--apple-ease);
       white-space: nowrap;
+      flex-shrink: 0;
     }
 
     .nav-links a.active, .nav-links a:hover {
@@ -164,6 +171,7 @@
       padding: 0.5rem;
       flex-direction: column;
       gap: 6px;
+      flex-shrink: 0;
     }
     .menu-toggle span {
       display: block;
@@ -355,10 +363,10 @@
     }
 
     /* Responsive */
-    @media (max-width: 1120px) {
+    @media (max-width: 1366px) {
       body { padding: 0 1.25rem 3.5rem; }
       .nav-wrapper { margin-bottom: 2.2rem; }
-      nav { border-radius: 22px; padding: 0.85rem 1.2rem; }
+      nav { border-radius: 22px; padding: 0.85rem 1.2rem; overflow: visible; }
       .menu-toggle { display: flex; }
 
       .nav-links {
@@ -367,12 +375,17 @@
         top: calc(100% + 10px);
         left: 0;
         width: 100%;
+        max-width: none;
+        flex: none;
+        overflow: visible;
         background: rgba(255, 255, 255, 0.9);
         backdrop-filter: blur(28px) saturate(180%);
         -webkit-backdrop-filter: blur(28px) saturate(180%);
         border: 1px solid var(--glass-border);
         border-radius: 22px;
         flex-direction: column;
+        align-items: stretch;
+        justify-content: flex-start;
         padding: 1rem;
         gap: 0.35rem;
         box-shadow: 0 20px 44px rgba(14, 165, 233, 0.15);
@@ -451,9 +464,8 @@
         <h1>ปวริศ จันทร์จู (ไปร์ท)</h1>
 
         <ul class="info-list">
-          <li><strong>Date of Birth:</strong> 3 December 2003 (Age:&nbsp;22)</li>
+          <li><strong>Date of Birth:</strong> 3 December 2003 (Age:&nbsp;23)</li>
           <li><strong>Nationality:</strong> Thai</li>
-          <li><strong>Address:</strong> Thana cluster ราชพฤกษ์-สถานีบางพลู</li>
         </ul>
 
         <p class="intro-p">
@@ -475,8 +487,8 @@
           <strong>ปริญญาตรี (BBA - Dual Degree)</strong>
           <p style="color: var(--text-muted); font-size: 0.95rem;">มหาวิทยาลัยศรีปทุม (Sripatum University)</p>
           <p style="font-size: 0.9rem; color: var(--text-muted); margin-top: 0.5rem;">
-            - Bachelor of Business Administration (Logistics and Supply Chain Management)<br>
-            - Bachelor of Business Administration (Digital Marketing)<br>
+            • Bachelor of Business Administration (Logistics and Supply Chain Management)<br>
+            • Bachelor of Business Administration (Digital Marketing)<br>
             <strong>Concentration:</strong> Marketing in Digital Era / Modern Entrepreneures
           </p>
           <p style="font-size: 0.9rem; color: var(--accent); font-weight: 700; margin-top: 0.5rem;">
@@ -528,6 +540,13 @@
     menuToggle.addEventListener('click', () => {
       menuToggle.classList.toggle('active');
       navLinks.classList.toggle('open');
+    });
+
+    navLinks.querySelectorAll('a').forEach((link) => {
+      link.addEventListener('click', () => {
+        menuToggle.classList.remove('active');
+        navLinks.classList.remove('open');
+      });
     });
 
     // Apple Smooth Scroll Reveal
