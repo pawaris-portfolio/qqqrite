@@ -1,157 +1,229 @@
 <!DOCTYPE html>
-<html lang="th">
+<html lang="th" class="scroll-smooth">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>CAP+ PWC Marketing Team · AI Agent Structure</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;600;700;800&family=Sarabun:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;600;700;800&family=Sarabun:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
-  --ink:#0f1b3d;--muted:#5a6480;--line:#d9dfec;--bg:#f5f5f7;--card:#fff;
-  --navy:#1a3a8f;--lead:#ece9fe;--lead-b:#6b5fd6;--sub:#e3f5ee;--sub-b:#1d9e75;--gray:#f1f2f5;
-  --surface-border: rgba(0, 0, 0, 0.06); --text: #1d1d1f; --text-muted: #86868b; --accent: #0066cc;
+  --bg-base:#f0f9ff;
+  --glass-bg:rgba(255,255,255,0.62);
+  --glass-bg-strong:rgba(255,255,255,0.82);
+  --glass-border:rgba(255,255,255,0.88);
+  --glass-shadow:0 12px 40px rgba(14,165,233,0.08), inset 0 1px 0 rgba(255,255,255,0.95);
+  --ink:#1d1d1f;--muted:#515154;--soft:#6e6e73;--line:rgba(14,165,233,0.14);
+  --accent:#0071e3;--accent-hover:#0077ed;
+  --lead:rgba(236,233,254,0.75);--lead-b:#6b5fd6;
+  --sub:rgba(227,245,238,0.75);--sub-b:#1d9e75;
+  --gray:rgba(241,245,249,0.82);
+  --apple-ease:cubic-bezier(0.16,1,0.3,1);
 }
-*{box-sizing:border-box}
-body{margin:0;font-family:"IBM Plex Sans Thai",system-ui,sans-serif;color:var(--ink);background:var(--bg);line-height:1.65;padding:0 1.5rem 5rem}
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  font-family:"IBM Plex Sans Thai",-apple-system,BlinkMacSystemFont,sans-serif;
+  color:var(--ink);background:var(--bg-base);line-height:1.65;
+  padding:0 1.5rem 5rem;overflow-x:hidden;-webkit-font-smoothing:antialiased;
+}
 
-.nav-container{max-width:1040px;margin:0 auto}
+/* Animated Soft Ice Blue Mesh Background */
+.ambient-bg{
+  position:fixed;inset:0;z-index:-1;overflow:hidden;
+  background:linear-gradient(135deg,#f8fafc 0%,#f0f9ff 38%,#e0f2fe 72%,#dbeafe 100%);
+}
+.orb{
+  position:absolute;border-radius:50%;filter:blur(95px);opacity:0.68;
+  animation:floatOrb 24s var(--apple-ease) infinite alternate;pointer-events:none;
+}
+.orb-1{width:52vw;height:52vw;top:-16vw;left:-12vw;background:radial-gradient(circle,#bae6fd 0%,rgba(186,230,253,0) 70%)}
+.orb-2{width:48vw;height:48vw;bottom:-16vw;right:-10vw;background:radial-gradient(circle,#93c5fd 0%,rgba(147,197,253,0) 70%);animation-delay:-8s}
+.orb-3{width:36vw;height:36vw;top:38%;left:32%;background:radial-gradient(circle,#e0f2fe 0%,rgba(255,255,255,0) 70%);animation-delay:-14s}
+@keyframes floatOrb{0%{transform:translate(0,0) scale(1)}100%{transform:translate(4vw,3vw) scale(1.08)}}
+
+/* Slow Apple Scroll Reveal */
+.reveal{
+  opacity:0;transform:translateY(30px) scale(0.985);
+  transition:opacity 1.05s var(--apple-ease),transform 1.05s var(--apple-ease);
+  will-change:opacity,transform;
+}
+.reveal.visible{opacity:1;transform:translateY(0) scale(1)}
+
+/* Floating Glass Navigation Bar */
+.nav-container{max-width:1040px;margin:0 auto;position:sticky;top:16px;z-index:100;padding-top:16px;margin-bottom:2.5rem}
 nav{
   display:flex;justify-content:space-between;align-items:center;
-  padding:2.2rem 0;border-bottom:1px solid var(--surface-border);
-  margin-bottom:2.5rem;position:relative;font-family:'Sarabun',sans-serif;
+  padding:0.85rem 1.4rem;
+  background:var(--glass-bg);
+  backdrop-filter:blur(24px) saturate(180%);-webkit-backdrop-filter:blur(24px) saturate(180%);
+  border:1px solid var(--glass-border);border-radius:999px;box-shadow:var(--glass-shadow);
+  position:relative;font-family:'Sarabun',sans-serif;
+  transition:all 0.8s var(--apple-ease);
 }
-.logo{font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;font-size:1.3rem;color:var(--text);text-decoration:none;letter-spacing:-0.5px;flex-shrink:0}
-.nav-links{display:flex;gap:0.9rem;align-items:center;flex-wrap:nowrap}
-.nav-links a{color:var(--text-muted);text-decoration:none;font-size:0.85rem;font-weight:600;transition:color 0.2s;white-space:nowrap}
-.nav-links a.active,.nav-links a:hover{color:var(--text)}
+.logo{font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;font-size:1.2rem;color:var(--ink);text-decoration:none;letter-spacing:-0.5px;flex-shrink:0}
+.nav-links{display:flex;gap:0.95rem;align-items:center;flex-wrap:nowrap}
+.nav-links a{color:var(--muted);text-decoration:none;font-size:0.84rem;font-weight:600;transition:color 0.55s var(--apple-ease);white-space:nowrap}
+.nav-links a.active,.nav-links a:hover{color:var(--accent)}
 .menu-toggle{display:none;background:none;border:none;cursor:pointer;padding:0.5rem;flex-direction:column;gap:6px}
-.menu-toggle span{display:block;width:22px;height:2px;background-color:var(--text);transition:all 0.3s ease;border-radius:2px}
+.menu-toggle span{display:block;width:22px;height:2px;background-color:var(--ink);transition:transform 0.65s var(--apple-ease),opacity 0.65s var(--apple-ease);border-radius:2px}
 
-header{background:var(--navy);color:#fff;padding:40px 24px 32px;text-align:center;border-radius:20px;max-width:1040px;margin:0 auto}
-header h1{margin:0 0 6px;font-size:28px;font-weight:600}
-header p{margin:0;opacity:.85}
-main{max-width:1040px;margin:0 auto;padding:28px 0 40px}
-section{margin-bottom:36px}
-h2{font-size:21px;font-weight:600;margin:0 0 14px}
-.grid{display:grid;gap:12px}
+/* Glass Hero Header */
+header{
+  background:linear-gradient(135deg,rgba(255,255,255,0.72) 0%,rgba(224,242,254,0.68) 100%);
+  backdrop-filter:blur(24px) saturate(180%);-webkit-backdrop-filter:blur(24px) saturate(180%);
+  border:1px solid var(--glass-border);
+  box-shadow:var(--glass-shadow);
+  color:var(--ink);padding:44px 28px 36px;text-align:center;
+  border-radius:28px;max-width:1040px;margin:0 auto 24px;
+}
+header h1{margin:0 0 8px;font-size:clamp(1.7rem,4vw,2.3rem);font-weight:700;letter-spacing:-0.5px;color:var(--ink)}
+header p{margin:0;color:var(--muted);font-size:1rem}
+
+main{max-width:1040px;margin:0 auto;padding:12px 0 32px}
+section{margin-bottom:38px}
+h2{font-size:21px;font-weight:700;margin:0 0 16px;letter-spacing:-0.3px}
+.grid{display:grid;gap:14px}
 .g4{grid-template-columns:repeat(4,1fr)}
 .g3{grid-template-columns:repeat(3,1fr)}
-.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
-.card b{display:block;margin-bottom:4px}
-.small{font-size:14px;color:var(--muted)}
-.org{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px}
+.card{
+  background:var(--glass-bg);
+  backdrop-filter:blur(24px) saturate(180%);-webkit-backdrop-filter:blur(24px) saturate(180%);
+  border:1px solid var(--glass-border);border-radius:20px;padding:18px;
+  box-shadow:var(--glass-shadow);
+  transition:transform 0.8s var(--apple-ease),background 0.6s var(--apple-ease);
+}
+.card:hover{transform:translateY(-4px);background:var(--glass-bg-strong)}
+.card b{display:block;margin-bottom:6px;font-size:0.98rem}
+.small{font-size:13.5px;color:var(--muted)}
+
+.org{
+  background:var(--glass-bg);
+  backdrop-filter:blur(24px) saturate(180%);-webkit-backdrop-filter:blur(24px) saturate(180%);
+  border:1px solid var(--glass-border);border-radius:26px;padding:28px;
+  box-shadow:var(--glass-shadow);
+}
 .row{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;align-items:stretch}
-.node{border-radius:12px;padding:12px 14px;text-align:center;cursor:pointer;transition:transform .15s,box-shadow .15s;border:1.5px solid transparent;min-width:170px}
-.node:hover{transform:translateY(-2px);box-shadow:0 4px 14px rgba(15,27,61,.1)}
-.node.active{box-shadow:0 0 0 3px #fff,0 0 0 5px var(--navy)}
-.node .t{font-weight:600}
-.node .s{font-size:13px;opacity:.8}
-.node .n{font-size:12px;margin-top:2px;opacity:.7}
+.node{
+  border-radius:16px;padding:14px 16px;text-align:center;cursor:pointer;
+  transition:transform 0.65s var(--apple-ease),box-shadow 0.65s var(--apple-ease);
+  border:1.5px solid transparent;min-width:170px;
+  backdrop-filter:blur(16px);
+}
+.node:hover{transform:translateY(-4px);box-shadow:0 12px 28px rgba(14,165,233,0.14)}
+.node.active{box-shadow:0 0 0 3px rgba(255,255,255,0.9),0 0 0 5px var(--accent)}
+.node .t{font-weight:700}
+.node .s{font-size:13px;opacity:.85}
+.node .n{font-size:12px;margin-top:3px;opacity:.75}
 .lead{background:var(--lead);border-color:var(--lead-b);color:#2b2470;min-width:280px}
 .sub{background:var(--sub);border-color:var(--sub-b);color:#08503f;flex:1;max-width:220px}
-.human{background:var(--gray);border-color:#b9bdc8;color:#2c2f38}
-.connector{text-align:center;color:var(--muted);font-size:13px;margin:8px 0}
-.arrow{display:flex;align-items:center;color:var(--muted);font-size:12px;flex-direction:column;justify-content:center}
+.human{background:var(--gray);border-color:rgba(148,163,184,0.6);color:#1e293b}
+.connector{text-align:center;color:var(--muted);font-size:13px;margin:10px 0}
+.arrow{display:flex;align-items:center;color:var(--muted);font-size:12px;flex-direction:column;justify-content:center;font-weight:600}
 .pipe{display:flex;gap:8px;align-items:stretch;justify-content:center;flex-wrap:wrap}
-.loop{text-align:center;color:var(--muted);font-size:14px;margin-top:14px}
-#detail{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px;margin-top:18px}
-#detail h3{margin:0;font-size:22px}
-#detail .role{color:var(--muted);margin-bottom:14px}
-.spec{display:grid;grid-template-columns:140px 1fr;gap:6px 14px;background:#f6f8fc;border-radius:10px;padding:14px;font-size:14px;margin-bottom:16px}
-.spec div:nth-child(odd){color:var(--muted)}
-code{background:#eef1f8;border-radius:4px;padding:1px 6px;font-size:13px}
-.sop{border-left:3px solid var(--sub-b);padding:4px 0 4px 14px;margin:12px 0}
-.sop h4{margin:0 0 4px;font-size:16px}
-ul,ol{margin:4px 0;padding-left:22px}
-.tag{display:inline-block;background:#eef1f8;border-radius:20px;padding:2px 10px;font-size:13px;margin:2px 4px 2px 0}
+.loop{text-align:center;color:var(--muted);font-size:14px;margin-top:16px}
+
+#detail{
+  background:var(--glass-bg-strong);
+  backdrop-filter:blur(28px) saturate(180%);-webkit-backdrop-filter:blur(28px) saturate(180%);
+  border:1px solid var(--glass-border);border-radius:26px;padding:28px;margin-top:20px;
+  box-shadow:var(--glass-shadow);
+  transition:opacity 0.6s var(--apple-ease),transform 0.6s var(--apple-ease);
+}
+#detail h3{margin:0;font-size:22px;font-weight:700}
+#detail .role{color:var(--accent);font-weight:600;margin-bottom:16px;font-size:0.95rem}
+.spec{
+  display:grid;grid-template-columns:140px 1fr;gap:8px 14px;
+  background:rgba(240,249,255,0.72);border:1px solid rgba(14,165,233,0.12);
+  border-radius:14px;padding:16px;font-size:14px;margin-bottom:18px;
+}
+.spec div:nth-child(odd){color:var(--muted);font-weight:600}
+code{background:rgba(0,113,227,0.08);color:var(--accent);border-radius:6px;padding:2px 7px;font-size:13px;font-weight:500}
+.sop{border-left:3px solid var(--sub-b);padding:4px 0 4px 16px;margin:14px 0}
+.sop h4{margin:0 0 6px;font-size:16px}
+ul,ol{margin:6px 0;padding-left:22px}
+.tag{display:inline-block;background:rgba(255,255,255,0.8);border:1px solid rgba(14,165,233,0.18);border-radius:999px;padding:2px 11px;font-size:12.5px;margin:2px 4px 4px 0;font-weight:600;color:var(--ink)}
 .check li{list-style:none;margin-left:-22px}
-.check li::before{content:"☐ ";color:var(--sub-b)}
-h5{font-size:15px;margin:18px 0 6px}
-table{width:100%;border-collapse:collapse;background:var(--card);border-radius:12px;overflow:hidden;font-size:14px}
-th,td{border-bottom:1px solid var(--line);padding:10px 12px;text-align:left}
-th{background:#eef1f8;font-weight:600}
+.check li::before{content:"☐ ";color:var(--sub-b);font-weight:700}
+h5{font-size:15px;margin:18px 0 8px;font-weight:700}
+
+table{
+  width:100%;border-collapse:collapse;
+  background:var(--glass-bg);
+  backdrop-filter:blur(24px) saturate(180%);-webkit-backdrop-filter:blur(24px) saturate(180%);
+  border:1px solid var(--glass-border);border-radius:20px;overflow:hidden;font-size:14px;
+  box-shadow:var(--glass-shadow);
+}
+th,td{border-bottom:1px solid var(--line);padding:12px 14px;text-align:left}
+tr:last-child td{border-bottom:none}
+th{background:rgba(224,242,254,0.65);font-weight:700;color:var(--ink)}
 
 /* Bottom Page Navigation */
-.page-nav {
-  max-width: 1040px;
-  margin: 4.5rem auto 0 auto;
-  padding-top: 2.5rem;
-  border-top: 1px solid var(--surface-border);
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 1.25rem;
-  flex-wrap: wrap;
+.page-nav{
+  max-width:1040px;margin:4rem auto 0;padding-top:2.5rem;
+  border-top:1px solid var(--line);display:flex;justify-content:space-between;
+  align-items:center;gap:1.25rem;flex-wrap:wrap;
 }
-.nav-card {
-  display: flex;
-  flex-direction: column;
-  text-decoration: none;
-  padding: 1.2rem 1.8rem;
-  border-radius: 16px;
-  border: 1px solid var(--surface-border);
-  background: var(--card);
-  box-shadow: 0 4px 16px rgba(0,0,0,0.02);
-  transition: all 0.2s ease;
-  min-width: 220px;
+.nav-card{
+  display:flex;flex-direction:column;text-decoration:none;
+  padding:1.25rem 2rem;border-radius:22px;border:1px solid var(--glass-border);
+  background:var(--glass-bg);backdrop-filter:blur(24px);box-shadow:var(--glass-shadow);
+  transition:transform 0.8s var(--apple-ease),box-shadow 0.8s var(--apple-ease),background 0.6s var(--apple-ease);
+  min-width:240px;
 }
-.nav-card:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 8px 24px rgba(0,0,0,0.06);
+.nav-card:hover{transform:translateY(-4px);box-shadow:0 18px 36px rgba(14,165,233,0.15)}
+.nav-card.prev{text-align:left}
+.nav-card.next{
+  margin-left:auto;text-align:right;background:rgba(29,29,31,0.88);
+  border-color:rgba(255,255,255,0.18);
 }
-.nav-card.prev { text-align: left; }
-.nav-card.next {
-  margin-left: auto;
-  text-align: right;
-  background: var(--ink);
-  color: var(--bg) !important;
-  border-color: var(--ink);
-}
-.nav-card.next .nav-sub { color: rgba(255, 255, 255, 0.7); }
-.nav-card.next .nav-title { color: #ffffff !important; }
-.nav-sub {
-  font-size: 0.8rem;
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.5px;
-  color: var(--muted);
-  margin-bottom: 0.25rem;
-}
-.nav-title {
-  font-size: 1.05rem;
-  font-weight: 700;
-  color: var(--ink);
-}
+.nav-card.next:hover{background:#1d1d1f}
+.nav-card.next .nav-sub{color:rgba(255,255,255,0.68)}
+.nav-card.next .nav-title{color:#ffffff}
+.nav-sub{font-size:0.78rem;font-weight:600;text-transform:uppercase;letter-spacing:0.5px;color:var(--soft);margin-bottom:0.25rem}
+.nav-title{font-size:1.05rem;font-weight:700;color:var(--ink)}
 
-footer{text-align:center;color:var(--muted);font-size:13px;padding:3rem 0 1rem}
+footer{text-align:center;color:var(--soft);font-size:13px;padding:3rem 0 1rem}
 
-@media(max-width:860px){
+@media(max-width:900px){
   body{padding:0 1.25rem 3.5rem}
-  nav{padding:1.5rem 0;margin-bottom:1.5rem}
+  .nav-container{margin-bottom:1.5rem}
+  nav{border-radius:22px;padding:0.85rem 1.2rem}
   .menu-toggle{display:flex}
   .nav-links{
-    display:none;position:absolute;top:100%;left:0;width:100%;
-    background:rgba(255,255,255,0.98);backdrop-filter:blur(20px);
-    border:1px solid var(--surface-border);border-radius:18px;
-    flex-direction:column;padding:1.25rem;gap:0.75rem;
-    box-shadow:0 16px 32px rgba(0,0,0,0.08);z-index:100;
+    display:flex;position:absolute;top:calc(100% + 10px);left:0;width:100%;
+    background:rgba(255,255,255,0.88);backdrop-filter:blur(28px) saturate(180%);
+    -webkit-backdrop-filter:blur(28px) saturate(180%);
+    border:1px solid var(--glass-border);border-radius:22px;
+    flex-direction:column;padding:1rem;gap:0.35rem;
+    box-shadow:0 20px 44px rgba(14,165,233,0.15);z-index:100;
+    opacity:0;pointer-events:none;transform:translateY(-12px) scale(0.98);
+    transition:opacity 0.7s var(--apple-ease),transform 0.7s var(--apple-ease);
   }
-  .nav-links.open{display:flex}
-  .nav-links a{width:100%;padding:0.6rem 0.75rem;font-size:1rem;border-radius:8px;border-bottom:1px solid rgba(0,0,0,0.03);white-space:normal;}
-  .nav-links a.active{background:rgba(0,102,204,0.08);color:var(--accent)}
+  .nav-links.open{opacity:1;pointer-events:auto;transform:translateY(0) scale(1)}
+  .nav-links a{width:100%;padding:0.65rem 0.9rem;font-size:0.98rem;border-radius:12px;white-space:normal}
+  .nav-links a.active{background:rgba(0,113,227,0.08);color:var(--accent)}
   .menu-toggle.active span:nth-child(1){transform:translateY(4px) rotate(45deg)}
   .menu-toggle.active span:nth-child(2){transform:translateY(-4px) rotate(-45deg)}
   .g4,.g3{grid-template-columns:1fr 1fr}.spec{grid-template-columns:1fr}.sub{max-width:none;min-width:45%}
-
-  .page-nav { flex-direction: column; gap: 0.85rem; margin-top: 3.5rem; padding-top: 1.75rem; }
-  .nav-card { width: 100%; text-align: center !important; padding: 1.1rem 1.25rem; }
-  .nav-card.next { margin-left: 0; }
+  .page-nav{flex-direction:column;gap:0.85rem;margin-top:3.5rem;padding-top:1.75rem}
+  .nav-card{width:100%;text-align:center !important;padding:1.15rem 1.25rem}
+  .nav-card.next{margin-left:0}
+}
+@media(max-width:560px){
+  .g4,.g3{grid-template-columns:1fr}
+  table{font-size:13px}
+  th,td{padding:10px 8px}
 }
 </style>
 </head>
 <body>
+
+<div class="ambient-bg">
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+</div>
 
 <div class="nav-container">
   <nav>
@@ -172,82 +244,82 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:3rem 0 1rem}
   </nav>
 </div>
 
-<header>
-<h1>CAP+ PWC Marketing Team</h1>
-<p>โครงสร้างทีม AI แบบ 1 Lead Agent + 4 Sub Agents + Workflow · อ้างอิงกรอบ Agentic AI for Marketing (AEIOU)</p>
+<header class="reveal">
+  <h1>CAP+ PWC Marketing Team</h1>
+  <p>โครงสร้างทีม AI แบบ 1 Lead Agent + 4 Sub Agents + Workflow · อ้างอิงกรอบ Agentic AI for Marketing (AEIOU)</p>
 </header>
 
 <main>
-<section>
-<h2>1. หลักคิด</h2>
-<div class="grid g4">
-<div class="card"><b>Sub Agent = พนักงาน AI 1 คน</b><span class="small">Persona Skill (เป็นใคร) + Action Skill (ทำอะไร) + Connector (ใช้ข้อมูล/เครื่องมืออะไร)</span></div>
-<div class="card"><b>JD 1 ตำแหน่ง ใช้ SOP ได้หลายชุด</b><span class="small">Agent 1 ตัวมีได้หลาย Action Skill ตามงานแต่ละแบบ</span></div>
-<div class="card"><b>Lead Agent = หัวหน้าแผนก</b><span class="small">Orchestrator Skill: รับโจทย์ แจกงาน ตรวจ รวมงาน ส่งมอบ</span></div>
-<div class="card"><b>Team → Department</b><span class="small">Team = Lead + Sub Agents + Workflow<br>Department = Team + Goal + Rules + Approval</span></div>
-</div>
+<section class="reveal">
+  <h2>1. หลักคิด</h2>
+  <div class="grid g4">
+    <div class="card"><b>Sub Agent = พนักงาน AI 1 คน</b><span class="small">Persona Skill (เป็นใคร) + Action Skill (ทำอะไร) + Connector (ใช้ข้อมูล/เครื่องมืออะไร)</span></div>
+    <div class="card"><b>JD 1 ตำแหน่ง ใช้ SOP ได้หลายชุด</b><span class="small">Agent 1 ตัวมีได้หลาย Action Skill ตามงานแต่ละแบบ</span></div>
+    <div class="card"><b>Lead Agent = หัวหน้าแผนก</b><span class="small">Orchestrator Skill: รับโจทย์ แจกงาน ตรวจ รวมงาน ส่งมอบ</span></div>
+    <div class="card"><b>Team → Department</b><span class="small">Team = Lead + Sub Agents + Workflow<br>Department = Team + Goal + Rules + Approval</span></div>
+  </div>
 </section>
 
-<section>
-<h2>2. ผังทีม <span class="small">(กดที่ตำแหน่งเพื่อดูรายละเอียด)</span></h2>
-<div class="org">
-<div class="row"><div class="node human" data-id="human"><div class="t">ไปร์ท · Marketing Partnerships</div><div class="s">ให้โจทย์ · อนุมัติผลลัพธ์</div></div></div>
-<div class="connector">▼</div>
-<div class="row"><div class="node lead" data-id="M"><div class="t">หัวหน้าการตลาดพาร์ทเนอร์</div><div class="s">Marketing Lead (Orchestrator)</div><div class="n">M</div></div></div>
-<div class="connector">▼ แจกงาน · ตรวจทุก Gate · รวมแผน</div>
-<div class="pipe">
-<div class="node sub" data-id="A"><div class="t">นักวิเคราะห์หลีด</div><div class="s">Lead Analyst</div><div class="n">น้องอินไซต์</div></div>
-<div class="arrow">→<span>Gate 1</span></div>
-<div class="node sub" data-id="B"><div class="t">นักวางแผนแคมเปญ</div><div class="s">Campaign Planner</div><div class="n">น้องแผน</div></div>
-<div class="arrow">→<span>Gate 2</span></div>
-<div class="node sub" data-id="C"><div class="t">นักสร้างคอนเทนต์</div><div class="s">Content Creator</div><div class="n">น้องคอนเทนต์</div></div>
-<div class="arrow">→<span>Gate 3</span></div>
-<div class="node sub" data-id="D"><div class="t">หัวหน้าโปรดักชัน</div><div class="s">Production Lead</div><div class="n">น้องโปรดักชัน</div></div>
-</div>
-<div class="connector">▼ Gate 4 → ไปร์ทอนุมัติ → ยิงแอด / ส่งพาร์ทเนอร์</div>
-<div class="loop">↻ ผลแอดและ feedback จากเซล (เมท, พี) วนกลับไปหา Marketing Lead ในรอบถัดไป</div>
-</div>
-<div id="detail"></div>
+<section class="reveal">
+  <h2>2. ผังทีม <span class="small">(กดที่ตำแหน่งเพื่อดูรายละเอียด)</span></h2>
+  <div class="org">
+    <div class="row"><div class="node human" data-id="human"><div class="t">ไปร์ท · Marketing Partnerships</div><div class="s">ให้โจทย์ · อนุมัติผลลัพธ์</div></div></div>
+    <div class="connector">▼</div>
+    <div class="row"><div class="node lead" data-id="M"><div class="t">หัวหน้าการตลาดพาร์ทเนอร์</div><div class="s">Marketing Lead (Orchestrator)</div><div class="n">M</div></div></div>
+    <div class="connector">▼ แจกงาน · ตรวจทุก Gate · รวมแผน</div>
+    <div class="pipe">
+      <div class="node sub" data-id="A"><div class="t">นักวิเคราะห์หลีด</div><div class="s">Lead Analyst</div><div class="n">น้องอินไซต์</div></div>
+      <div class="arrow">→<span>Gate 1</span></div>
+      <div class="node sub" data-id="B"><div class="t">นักวางแผนแคมเปญ</div><div class="s">Campaign Planner</div><div class="n">น้องแผน</div></div>
+      <div class="arrow">→<span>Gate 2</span></div>
+      <div class="node sub" data-id="C"><div class="t">นักสร้างคอนเทนต์</div><div class="s">Content Creator</div><div class="n">น้องคอนเทนต์</div></div>
+      <div class="arrow">→<span>Gate 3</span></div>
+      <div class="node sub" data-id="D"><div class="t">หัวหน้าโปรดักชัน</div><div class="s">Production Lead</div><div class="n">น้องโปรดักชัน</div></div>
+    </div>
+    <div class="connector">▼ Gate 4 → ไปร์ทอนุมัติ → ยิงแอด / ส่งพาร์ทเนอร์</div>
+    <div class="loop">↻ ผลแอดและ feedback จากเซล (เมท, พี) วนกลับไปหา Marketing Lead ในรอบถัดไป</div>
+  </div>
+  <div id="detail"></div>
 </section>
 
-<section>
-<h2>3. Workflow และ Gate</h2>
-<table>
-<tr><th>ขั้น</th><th>ใครทำ</th><th>Gate (M ตรวจ)</th></tr>
-<tr><td>1. รับโจทย์ แตกงาน</td><td>ไปร์ท → Marketing Lead</td><td>โจทย์มีเป้าที่วัดได้</td></tr>
-<tr><td>2. ข้อมูลและหลีด</td><td>Lead Analyst</td><td>Gate 1: ตัวเลขมาจากข้อมูลจริง ไม่มีหลีดซ้ำ</td></tr>
-<tr><td>3. วางแผนแคมเปญ</td><td>Campaign Planner</td><td>Gate 2: CPL/CIR คำนวณถูก วางแผนคู่กับ Own Channel</td></tr>
-<tr><td>4. เขียนคอนเทนต์</td><td>Content Creator</td><td>Gate 3: ตรงคีย์เมสเสจ ไม่อ้างสิ่งที่ไม่มีหลักฐาน</td></tr>
-<tr><td>5. ผลิตชิ้นงาน</td><td>Production Lead</td><td>Gate 4: ตรง Template ข้อมูลสินค้าตรง KB</td></tr>
-<tr><td>6. อนุมัติและปล่อยงาน</td><td>ไปร์ท</td><td>Approval สุดท้าย</td></tr>
-<tr><td>7. วัดผล วนรอบ</td><td>Lead Analyst → Marketing Lead</td><td>ผลแอด + ผลโทร เป็น Input รอบถัดไป</td></tr>
-</table>
+<section class="reveal">
+  <h2>3. Workflow และ Gate</h2>
+  <table>
+    <tr><th>ขั้น</th><th>ใครทำ</th><th>Gate (M ตรวจ)</th></tr>
+    <tr><td>1. รับโจทย์ แตกงาน</td><td>ไปร์ท → Marketing Lead</td><td>โจทย์มีเป้าที่วัดได้</td></tr>
+    <tr><td>2. ข้อมูลและหลีด</td><td>Lead Analyst</td><td>Gate 1: ตัวเลขมาจากข้อมูลจริง ไม่มีหลีดซ้ำ</td></tr>
+    <tr><td>3. วางแผนแคมเปญ</td><td>Campaign Planner</td><td>Gate 2: CPL/CIR คำนวณถูก วางแผนคู่กับ Own Channel</td></tr>
+    <tr><td>4. เขียนคอนเทนต์</td><td>Content Creator</td><td>Gate 3: ตรงคีย์เมสเสจ ไม่อ้างสิ่งที่ไม่มีหลักฐาน</td></tr>
+    <tr><td>5. ผลิตชิ้นงาน</td><td>Production Lead</td><td>Gate 4: ตรง Template ข้อมูลสินค้าตรง KB</td></tr>
+    <tr><td>6. อนุมัติและปล่อยงาน</td><td>ไปร์ท</td><td>Approval สุดท้าย</td></tr>
+    <tr><td>7. วัดผล วนรอบ</td><td>Lead Analyst → Marketing Lead</td><td>ผลแอด + ผลโทร เป็น Input รอบถัดไป</td></tr>
+  </table>
 </section>
 
-<section>
-<h2>4. ส่วนที่ทำให้เป็น Department</h2>
-<div class="grid g3">
-<div class="card"><b>Goal</b><span class="small">จำนวนพาร์ทเนอร์ใหม่ต่อเดือน · จำนวนหลีดเกรด A · เพดาน CPL</span></div>
-<div class="card"><b>Rules</b><span class="small">Brand Guideline · คีย์เมสเสจ CAP+ / CirQ Plus · ห้ามแต่งตัวเลขหรือรีวิว · วางแผนพาร์ทเนอร์คู่กับ Own Channel เสมอ</span></div>
-<div class="card"><b>Approval</b><span class="small">ไปร์ทอนุมัติทุกครั้งก่อนงานออกนอกทีม</span></div>
-</div>
+<section class="reveal">
+  <h2>4. ส่วนที่ทำให้เป็น Department</h2>
+  <div class="grid g3">
+    <div class="card"><b>Goal</b><span class="small">จำนวนพาร์ทเนอร์ใหม่ต่อเดือน · จำนวนหลีดเกรด A · เพดาน CPL</span></div>
+    <div class="card"><b>Rules</b><span class="small">Brand Guideline · คีย์เมสเสจ CAP+ / CirQ Plus · ห้ามแต่งตัวเลขหรือรีวิว · วางแผนพาร์ทเนอร์คู่กับ Own Channel เสมอ</span></div>
+    <div class="card"><b>Approval</b><span class="small">ไปร์ทอนุมัติทุกครั้งก่อนงานออกนอกทีม</span></div>
+  </div>
 </section>
 
-<section>
-<h2>5. ชื่อใน Plugin และ Commands</h2>
-<table>
-<tr><th>ตำแหน่ง</th><th>name</th><th>Commands</th></tr>
-<tr><td>Marketing Lead</td><td><code>pwc-marketing-lead</code></td><td><code>/pwc-plan</code></td></tr>
-<tr><td>Lead Analyst</td><td><code>pwc-lead-analyst</code></td><td><code>/pwc-hunt</code> <code>/pwc-grade</code> <code>/pwc-call-report</code> <code>/pwc-insight</code></td></tr>
-<tr><td>Campaign Planner</td><td><code>pwc-campaign-planner</code></td><td><code>/pwc-ads-plan</code> <code>/pwc-cpl</code> <code>/pwc-test</code></td></tr>
-<tr><td>Content Creator</td><td><code>pwc-content-creator</code></td><td><code>/pwc-script</code> <code>/pwc-caption</code> <code>/pwc-leadads</code></td></tr>
-<tr><td>Production Lead</td><td><code>pwc-production-lead</code></td><td><code>/pwc-storyboard</code> <code>/pwc-audio-check</code> <code>/pwc-deck</code> <code>/pwc-plan-drawing</code></td></tr>
-</table>
+<section class="reveal">
+  <h2>5. ชื่อใน Plugin และ Commands</h2>
+  <table>
+    <tr><th>ตำแหน่ง</th><th>name</th><th>Commands</th></tr>
+    <tr><td>Marketing Lead</td><td><code>pwc-marketing-lead</code></td><td><code>/pwc-plan</code></td></tr>
+    <tr><td>Lead Analyst</td><td><code>pwc-lead-analyst</code></td><td><code>/pwc-hunt</code> <code>/pwc-grade</code> <code>/pwc-call-report</code> <code>/pwc-insight</code></td></tr>
+    <tr><td>Campaign Planner</td><td><code>pwc-campaign-planner</code></td><td><code>/pwc-ads-plan</code> <code>/pwc-cpl</code> <code>/pwc-test</code></td></tr>
+    <tr><td>Content Creator</td><td><code>pwc-content-creator</code></td><td><code>/pwc-script</code> <code>/pwc-caption</code> <code>/pwc-leadads</code></td></tr>
+    <tr><td>Production Lead</td><td><code>pwc-production-lead</code></td><td><code>/pwc-storyboard</code> <code>/pwc-audio-check</code> <code>/pwc-deck</code> <code>/pwc-plan-drawing</code></td></tr>
+  </table>
 </section>
 </main>
 
-<!-- แถบนำทางท้ายหน้า (ย้ายมาอยู่นอก <main> และจัดโครงสร้างใหม่ให้อยู่ด้านล่างสุดอย่างมั่นคง) -->
-<div class="page-nav">
+<!-- แถบนำทางท้ายหน้า -->
+<div class="page-nav reveal">
   <a href="works.html" class="nav-card prev">
     <span class="nav-sub">ย้อนกลับ • Previous</span>
     <span class="nav-title">⬅ ผลงานคอนเทนต์</span>
@@ -302,10 +374,27 @@ html:`<div class="sop"><h4>SOP A: Storyboard / Edit Script</h4><span class="tag"
 <h5>ส่งงานต่อ</h5><p>ถ้าฟุตเทจไม่พอ ให้แจ้ง M เพื่อส่งกลับไปปรับสคริปต์ D ไม่แก้สคริปต์เอง</p>`}
 };
 const box=document.getElementById('detail');
-function show(id){const d=D[id];document.querySelectorAll('.node').forEach(n=>n.classList.toggle('active',n.dataset.id===id));
-box.innerHTML=`<h3>${d.title}</h3><div class="role">${d.role}</div><div class="spec">${d.spec.map(([k,v])=>`<div>${k}</div><div>${v}</div>`).join('')}</div>${d.html}`;}
-document.querySelectorAll('.node').forEach(n=>n.addEventListener('click',()=>{show(n.dataset.id);box.scrollIntoView({behavior:'smooth',block:'start'})}));
+function show(id){
+  const d=D[id];
+  document.querySelectorAll('.node').forEach(n=>n.classList.toggle('active',n.dataset.id===id));
+  box.style.opacity='0';box.style.transform='translateY(10px)';
+  setTimeout(()=>{
+    box.innerHTML=`<h3>${d.title}</h3><div class="role">${d.role}</div><div class="spec">${d.spec.map(([k,v])=>`<div>${k}</div><div>${v}</div>`).join('')}</div>${d.html}`;
+    box.style.opacity='1';box.style.transform='translateY(0)';
+  },160);
+}
+document.querySelectorAll('.node').forEach(n=>n.addEventListener('click',()=>{show(n.dataset.id);box.scrollIntoView({behavior:'smooth',block:'nearest'})}));
 show('M');
+
+// Apple Smooth Scroll Reveal
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach((entry) => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+    }
+  });
+}, { threshold: 0.1 });
+document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
 </script>
 </body>
 </html>
